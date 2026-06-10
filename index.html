@@ -753,7 +753,33 @@ footer {
   background:linear-gradient(90deg,transparent,var(--brd),transparent);
 }
 
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:1100px){
+  .equipment-grid { grid-template-columns:repeat(3,1fr); }
+  .team-grid { grid-template-columns:repeat(2,1fr); }
+  .pillars-grid { grid-template-columns:1fr 1fr; }
+}
+
 @media(max-width:900px){
+  /* Nav */
+  .nav-links { display:none; }
+  .ham-btn { display:flex; }
+
+  /* Footer */
+  .footer-inner { grid-template-columns:1fr; text-align:center; gap:16px; }
+  .footer-right { align-items:center; }
+  .footer-brand { justify-content:center; }
+
+  /* Grids generales */
+  .grid-2c,.grid-3c { grid-template-columns:1fr; }
+  .actor-grid { grid-template-columns:repeat(2,1fr); }
+  .cue-row { grid-template-columns:1fr; }
+  .cue-label { border-right:none; border-bottom:1px solid var(--brd); }
+  .hero-stats { gap:24px; }
+
+  /* Inicio ampliado */
   .gym-about { grid-template-columns:1fr; }
   .pillars-grid { grid-template-columns:1fr; }
   .equipment-grid { grid-template-columns:repeat(2,1fr); }
@@ -761,33 +787,41 @@ footer {
   .community-inner { grid-template-columns:1fr; }
   .community-visual-block { grid-template-columns:repeat(2,1fr); }
   .commitment-inner { padding:32px 20px; }
-}
-@media(max-width:500px){
-  .equipment-grid { grid-template-columns:repeat(2,1fr); }
-  .commitment-stats { gap:24px; }
+  .commitment-stats { gap:28px; }
+  .gym-sections { padding:0 16px 60px; }
+  .gym-about { padding:40px 0 32px; }
+  .gym-pillars,.gym-equipment,.gym-commitment,.gym-team-section,.gym-community { padding:12px 0 40px; }
 }
 
-/* ============================================================
-   RESPONSIVE
-============================================================ */
-@media(max-width:900px) {
-  .nav-links { display:none; }
-  .ham-btn { display:flex; }
-  .footer-inner { grid-template-columns:1fr; text-align:center; gap:16px; }
-  .footer-right { align-items:center; }
-  .footer-brand { justify-content:center; }
-  .grid-2c,.grid-3c { grid-template-columns:1fr; }
-  .actor-grid { grid-template-columns:repeat(2,1fr); }
-  .cue-row { grid-template-columns:1fr; }
-  .cue-label { border-right:none; border-bottom:1px solid var(--brd); }
-  .hero-stats { gap:24px; }
+@media(max-width:640px){
+  .equipment-grid { grid-template-columns:repeat(2,1fr); }
+  .team-grid { grid-template-columns:1fr 1fr; }
+  .community-visual-block { grid-template-columns:repeat(2,1fr); }
+  .commitment-stats { gap:20px; flex-wrap:wrap; justify-content:center; }
+  .commit-num { font-size:36px; }
+  .commitment-values { gap:8px; }
+  .commit-val-tag { font-size:11px; padding:6px 12px; }
+  .hero-cta { flex-direction:column; align-items:center; gap:10px; }
+  .hero-cta .btn-primary, .hero-cta .btn-outline { width:100%; max-width:280px; justify-content:center; }
+  .hero-team { flex-direction:column; align-items:center; gap:8px; }
+  .hero-member { width:100%; max-width:280px; text-align:center; }
 }
-@media(max-width:500px) {
+
+@media(max-width:500px){
   .hero-title { font-size:clamp(42px,10vw,64px); }
   .page-shell { padding:32px 16px 48px; }
   .nav-inner { padding:0 14px; }
   .btn-gympower span { display:none; }
   .actor-grid { grid-template-columns:1fr 1fr; }
+  .equipment-grid { grid-template-columns:1fr 1fr; }
+  .team-grid { grid-template-columns:1fr; }
+  .community-visual-block { grid-template-columns:repeat(2,1fr); }
+  .gym-about-title { font-size:30px; }
+  .gym-pillars-title,.gym-equipment-title,.gym-team-title,.community-title { font-size:28px; }
+  .commitment-title { font-size:26px; }
+  .gym-visual-hours .h-row { flex-direction:column; gap:1px; }
+  .pillar-card { padding:20px 16px; }
+  .nav-dropdown-menu { min-width:200px; }
 }
 </style>
 </head>
@@ -818,14 +852,14 @@ footer {
         </button>
         <div class="nav-dropdown-menu">
           <div class="nav-dropdown-header">Contenido</div>
-          <button class="nav-dropdown-item" onclick="goPage('marco');setTimeout(()=>scrollTo('sec-intro'),300)"><span class="drop-num">1</span>Introducción</button>
-          <button class="nav-dropdown-item" onclick="goPage('marco');setTimeout(()=>scrollTo('sec-antecedentes'),300)"><span class="drop-num">2</span>Antecedentes</button>
-          <button class="nav-dropdown-item" onclick="goPage('marco');setTimeout(()=>scrollTo('sec-problema'),300)"><span class="drop-num">3</span>Planteamiento del Problema</button>
-          <button class="nav-dropdown-item" onclick="goPage('marco');setTimeout(()=>scrollTo('sec-arbol'),300)"><span class="drop-num">4</span>Árbol de Problemas</button>
-          <button class="nav-dropdown-item" onclick="goPage('marco');setTimeout(()=>scrollTo('sec-formulacion'),300)"><span class="drop-num">5</span>Formulación del Problema</button>
-          <button class="nav-dropdown-item" onclick="goPage('marco');setTimeout(()=>scrollTo('sec-proposito'),300)"><span class="drop-num">6</span>Propósito del Estudio</button>
-          <button class="nav-dropdown-item" onclick="goPage('marco');setTimeout(()=>scrollTo('sec-metodologia'),300)"><span class="drop-num">7</span>Metodología</button>
-          <button class="nav-dropdown-item" onclick="goPage('marco');setTimeout(()=>scrollTo('sec-gantt'),300)"><span class="drop-num">8</span>Planificación de Actividades (Gantt)</button>
+          <button class="nav-dropdown-item" onclick="goPage('marco','sec-intro')"><span class="drop-num">1</span>Introducción</button>
+          <button class="nav-dropdown-item" onclick="goPage('marco','sec-antecedentes')"><span class="drop-num">2</span>Antecedentes</button>
+          <button class="nav-dropdown-item" onclick="goPage('marco','sec-problema')"><span class="drop-num">3</span>Planteamiento del Problema</button>
+          <button class="nav-dropdown-item" onclick="goPage('marco','sec-arbol')"><span class="drop-num">4</span>Árbol de Problemas</button>
+          <button class="nav-dropdown-item" onclick="goPage('marco','sec-formulacion')"><span class="drop-num">5</span>Formulación del Problema</button>
+          <button class="nav-dropdown-item" onclick="goPage('marco','sec-proposito')"><span class="drop-num">6</span>Propósito del Estudio</button>
+          <button class="nav-dropdown-item" onclick="goPage('marco','sec-metodologia')"><span class="drop-num">7</span>Metodología</button>
+          <button class="nav-dropdown-item" onclick="goPage('marco','sec-gantt')"><span class="drop-num">8</span>Planificación de Actividades (Gantt)</button>
         </div>
       </div>
 
@@ -833,19 +867,19 @@ footer {
       <div class="nav-dropdown">
         <button class="nav-link" onclick="goPage('estructurado')" id="nav-estructurado">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          Análisis Estructurado
+         Análisis Estructurado
           <svg class="drop-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="nav-dropdown-menu">
           <div class="nav-dropdown-header">Modelo Ambiental</div>
-          <button class="nav-dropdown-item" onclick="goPage('estructurado');setTimeout(()=>scrollTo('sec-declaracion'),300)"><span class="drop-num">1</span>Declaración de Propósitos</button>
-          <button class="nav-dropdown-item" onclick="goPage('estructurado');setTimeout(()=>scrollTo('sec-dfd0'),300)"><span class="drop-num">2</span>DFD N0 — Diagrama de Contexto</button>
-          <button class="nav-dropdown-item" onclick="goPage('estructurado');setTimeout(()=>scrollTo('sec-eventos'),300)"><span class="drop-num">3</span>Lista de Acontecimientos</button>
+          <button class="nav-dropdown-item" onclick="goPage('estructurado','sec-declaracion')"><span class="drop-num">1</span>Declaración de Propósitos</button>
+          <button class="nav-dropdown-item" onclick="goPage('estructurado','sec-dfd0')"><span class="drop-num">2</span>DFD N0 — Diagrama de Contexto</button>
+          <button class="nav-dropdown-item" onclick="goPage('estructurado','sec-eventos')"><span class="drop-num">3</span>Lista de Acontecimientos</button>
           <div class="nav-dropdown-divider"></div>
           <div class="nav-dropdown-header">Modelo de Comportamiento</div>
-          <button class="nav-dropdown-item" onclick="goPage('estructurado');setTimeout(()=>scrollTo('sec-dfd1'),300)"><span class="drop-num">4</span>DFD Nivel 1</button>
-          <button class="nav-dropdown-item" onclick="goPage('estructurado');setTimeout(()=>scrollTo('sec-dfd2'),300)"><span class="drop-num">5</span>DFD Nivel 2</button>
-          <button class="nav-dropdown-item" onclick="goPage('estructurado');setTimeout(()=>scrollTo('sec-der'),300)"><span class="drop-num">6</span>DER — Entidad Relación</button>
+          <button class="nav-dropdown-item" onclick="goPage('estructurado','sec-dfd1')"><span class="drop-num">4</span>DFD Nivel 1</button>
+          <button class="nav-dropdown-item" onclick="goPage('estructurado','sec-dfd2')"><span class="drop-num">5</span>DFD Nivel 2</button>
+          <button class="nav-dropdown-item" onclick="goPage('estructurado','sec-der')"><span class="drop-num">6</span>DER — Entidad Relación</button>
         </div>
       </div>
 
@@ -858,12 +892,12 @@ footer {
         </button>
         <div class="nav-dropdown-menu">
           <div class="nav-dropdown-header">Diagramas</div>
-          <button class="nav-dropdown-item" onclick="goPage('objetos');setTimeout(()=>scrollTo('sec-clases'),300)"><span class="drop-num">1</span>Diagrama de Clases UML</button>
-          <button class="nav-dropdown-item" onclick="goPage('objetos');setTimeout(()=>scrollTo('sec-cusis'),300)"><span class="drop-num">2</span>Casos de Uso del Sistema</button>
-          <button class="nav-dropdown-item" onclick="goPage('objetos');setTimeout(()=>scrollTo('sec-cuneg'),300)"><span class="drop-num">3</span>Casos de Uso de Negocio</button>
-          <button class="nav-dropdown-item" onclick="goPage('objetos');setTimeout(()=>scrollTo('sec-cue'),300)"><span class="drop-num">4</span>Casos de Uso Expandidos</button>
-          <button class="nav-dropdown-item" onclick="goPage('objetos');setTimeout(()=>scrollTo('sec-swimlanes'),300)"><span class="drop-num">5</span>Diagrama de Procesos (Swimlanes)</button>
-          <button class="nav-dropdown-item" onclick="goPage('objetos');setTimeout(()=>scrollTo('sec-secuencia'),300)"><span class="drop-num">6</span>Diagrama de Secuencia</button>
+          <button class="nav-dropdown-item" onclick="goPage('objetos','sec-clases')"><span class="drop-num">1</span>Diagrama de Clases UML</button>
+          <button class="nav-dropdown-item" onclick="goPage('objetos','sec-cusis')"><span class="drop-num">2</span>Casos de Uso del Sistema</button>
+          <button class="nav-dropdown-item" onclick="goPage('objetos','sec-cuneg')"><span class="drop-num">3</span>Casos de Uso de Negocio</button>
+          <button class="nav-dropdown-item" onclick="goPage('objetos','sec-cue')"><span class="drop-num">4</span>Casos de Uso Expandidos</button>
+          <button class="nav-dropdown-item" onclick="goPage('objetos','sec-swimlanes')"><span class="drop-num">5</span>Diagrama de Procesos (Swimlanes)</button>
+          <button class="nav-dropdown-item" onclick="goPage('objetos','sec-secuencia')"><span class="drop-num">6</span>Diagrama de Secuencia</button>
         </div>
       </div>
       <button class="nav-link" onclick="goPage('videos')" id="nav-videos">
@@ -912,7 +946,7 @@ footer {
       </div>
       <div class="hero-title">GYM<span>POWER</span></div>
       <div class="hero-subtitle">Centro Deportivo — La Paz, Bolivia</div>
-      <p class="hero-desc">El gimnasio de élite ubicado en <strong style="color:var(--clight);">Calle Villalobos y Hernando Siles</strong>, La Paz. Transformamos cuerpos y mentes con tecnología de primer nivel, entrenadores certificados y una comunidad que te impulsa cada día.</p>
+      <p class="hero-desc">El gimnasio de élite ubicado en <strong style="color:var(--clight);">CalleVillalobos y Hernando Siles</strong>, La Paz. Transformamos cuerpos y mentes con tecnología de primer nivel, entrenadores certificados y una comunidad que te impulsa cada día.</p>
       <div class="hero-stats">
         <div class="hero-stat">
           <div class="hero-stat-num">6</div>
@@ -942,10 +976,10 @@ footer {
         </a>
       </div>
       <div class="hero-team">
-        <div class="hero-member"> Marcelo — Líder de Proyecto</div>
-        <div class="hero-member"> Jesús — Backend Developer</div>
-        <div class="hero-member"> Villalobos — Frontend / UX</div>
-        <div class="hero-member"> Cerrillo — Documentación</div>
+        <div class="hero-member">Marcelo — Líder de Proyecto</div>
+        <div class="hero-member">Jesús — Backend Developer</div>
+        <div class="hero-member">Villalobos — Frontend / UX</div>
+        <div class="hero-member">Cerrillo — Documentación</div>
       </div>
     </div>
   </div>
@@ -962,17 +996,17 @@ footer {
         <div class="gym-about-title">El Gimnasio que <span>La Paz</span> Merece</div>
         <p class="gym-about-desc">GymPower Bolivia nació con una visión clara: llevar el fitness de alto rendimiento a la ciudad de La Paz. Somos más que un gimnasio — somos un ecosistema de transformación física y mental donde cada visita cuenta, cada repetición importa y cada meta se convierte en realidad.</p>
         <p class="gym-about-desc">Fundado con el compromiso de ofrecer instalaciones de primer nivel, contamos con equipamiento importado de última generación, entrenadores certificados internacionalmente y programas nutricionales personalizados diseñados para el metabolismo de altura.</p>
-        <p class="gym-about-desc">Nos ubicamos en el corazón de La Paz, en la <strong style="color:var(--tx);">intersección de la Calle Villalobos y Hernando Siles</strong>, un punto estratégico de fácil acceso para toda la ciudad. Nuestra misión es simple: ayudarte a alcanzar la mejor versión de ti mismo, sin excusas.</p>
+        <p class="gym-about-desc">Nos ubicamos en el corazón de La Paz, en la <strong style="color:var(--tx);">intersección de la CalleVillalobos y Hernando Siles</strong>, un punto estratégico de fácil acceso para toda la ciudad. Nuestra misión es simple: ayudarte a alcanzar la mejor versión de ti mismo, sin excusas.</p>
         <div class="gym-location-pill">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Calle Villalobos y Hernando Siles, La Paz
+          CalleVillalobos y Hernando Siles, La Paz
         </div>
       </div>
       <div class="gym-about-visual">
-        <div class="gym-visual-icon"></div>
+        <div class="gym-visual-icon"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--clight)" stroke-width="1.5" stroke-linecap="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 4v16M20 4v16M2 9h4M18 9h4M2 15h4M18 15h4"/></svg></div>
         <div class="gym-visual-name">GYMPOWER</div>
         <div class="gym-visual-address">
-          Calle Villalobos esquina<br>
+          CalleVillalobos esquina<br>
           Hernando Siles<br>
           La Paz, Bolivia
         </div>
@@ -994,17 +1028,17 @@ footer {
       <p class="gym-pillars-sub">Todo lo que hacemos está construido sobre tres fundamentos inamovibles.</p>
       <div class="pillars-grid">
         <div class="pillar-card">
-          <div class="pillar-icon"></div>
+          <div class="pillar-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
           <div class="pillar-title">Compromiso Total</div>
           <p class="pillar-desc">En GymPower no hay medias tintas. Nos comprometemos con cada socio desde el primer día: rutinas personalizadas, seguimiento constante y metas reales. Nuestros entrenadores no te dejan solo hasta que logras lo que vine a buscar. El compromiso es mutuo y absoluto.</p>
         </div>
         <div class="pillar-card">
-          <div class="pillar-icon"></div>
+          <div class="pillar-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
           <div class="pillar-title">Comunidad Fuerte</div>
           <p class="pillar-desc">El progreso individual se multiplica en comunidad. En GymPower encontrarás un ambiente de respeto y motivación donde los socios se apoyan mutuamente. Organizamos retos grupales, eventos de nutrición y competencias internas que fortalecen los vínculos más allá de las mancuernas.</p>
         </div>
         <div class="pillar-card">
-          <div class="pillar-icon"></div>
+          <div class="pillar-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
           <div class="pillar-title">Excelencia Constante</div>
           <p class="pillar-desc">La mediocridad no tiene lugar aquí. Desde el equipamiento que renovamos periódicamente hasta los protocolos de higiene diarios, cada detalle está pensado para darte la mejor experiencia. Certificamos a nuestros entrenadores cada año y actualizamos nuestros programas con las últimas evidencias científicas.</p>
         </div>
@@ -1019,49 +1053,49 @@ footer {
       <p class="gym-equipment-sub">Más de 200 equipos importados distribuidos en 1,200 m² de instalaciones de alto rendimiento.</p>
       <div class="equipment-grid">
         <div class="equip-card">
-          <div class="equip-icon"></div>
+          <div class="equip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="5" r="2"/><path d="M14 9l-1 4-3 2-2 4M9 9l-2 2-3 1M15 9l3 1 2-1"/></svg></div>
           <div class="equip-name">Cardio Zone</div>
           <div class="equip-desc">30 cintas de correr Precor con pantallas integradas, 20 elípticas y 15 bicicletas estáticas de alta inercia.</div>
           <div class="equip-badge">65 equipos</div>
         </div>
         <div class="equip-card">
-          <div class="equip-icon"></div>
+          <div class="equip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 5v14M18 5v14M2 8h4M18 8h4M2 16h4M18 16h4M6 8h12M6 16h12"/></svg></div>
           <div class="equip-name">Zona de Pesas</div>
           <div class="equip-desc">Mancuernas hasta 60kg, barras olímpicas, rack de sentadillas, plataformas de levantamiento y espejos de piso a techo.</div>
           <div class="equip-badge">Zona Principal</div>
         </div>
         <div class="equip-card">
-          <div class="equip-icon"></div>
+          <div class="equip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
           <div class="equip-name">Máquinas Selectorizadas</div>
           <div class="equip-desc">Equipos Life Fitness y Hammer Strength para press, jalón, remo, leg press, extensiones y curl femoral con selector de peso.</div>
           <div class="equip-badge">40 máquinas</div>
         </div>
         <div class="equip-card">
-          <div class="equip-icon"></div>
+          <div class="equip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
           <div class="equip-name">Zona Funcional</div>
           <div class="equip-desc">TRX, battle ropes, kettlebells, cajas de salto, barras de dominadas y toda la variedad del entrenamiento funcional moderno.</div>
           <div class="equip-badge">Funcional</div>
         </div>
         <div class="equip-card">
-          <div class="equip-icon"></div>
+          <div class="equip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
           <div class="equip-name">Sala Multiusos</div>
           <div class="equip-desc">Espacio climatizado de 120 m² para yoga, pilates, clases grupales de spinning y sesiones de stretching con instructores.</div>
           <div class="equip-badge">120 m²</div>
         </div>
         <div class="equip-card">
-          <div class="equip-icon"></div>
+          <div class="equip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
           <div class="equip-name">Vestuarios Premium</div>
           <div class="equip-desc">Casilleros digitales, duchas con agua caliente 24/7, área de toallas, zona de secado y espacio de recuperación post-entreno.</div>
           <div class="equip-badge">Premium</div>
         </div>
         <div class="equip-card">
-          <div class="equip-icon"></div>
+          <div class="equip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
           <div class="equip-name">Tecnología Integrada</div>
           <div class="equip-desc">Sistema GymPower digital para control de acceso, registro de rutinas, pagos y seguimiento de progreso desde cualquier dispositivo.</div>
           <div class="equip-badge">Digital</div>
         </div>
         <div class="equip-card">
-          <div class="equip-icon"></div>
+          <div class="equip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
           <div class="equip-name">Bar Nutricional</div>
           <div class="equip-desc">Zona de suplementos, batidos proteicos, barras energéticas y asesoría nutricional en el punto de venta integrado al sistema.</div>
           <div class="equip-badge">Tienda</div>
@@ -1096,12 +1130,12 @@ footer {
           </div>
         </div>
         <div class="commitment-values">
-          <div class="commit-val-tag"> Disciplina</div>
-          <div class="commit-val-tag"> Superación</div>
-          <div class="commit-val-tag"> Intensidad</div>
-          <div class="commit-val-tag"> Resultados</div>
-          <div class="commit-val-tag"> Pasión</div>
-          <div class="commit-val-tag"> Respeto</div>
+          <div class="commit-val-tag">Disciplina</div>
+          <div class="commit-val-tag">Superación</div>
+          <div class="commit-val-tag">Intensidad</div>
+          <div class="commit-val-tag">Resultados</div>
+          <div class="commit-val-tag">Pasión</div>
+          <div class="commit-val-tag">Respeto</div>
         </div>
       </div>
     </div>
@@ -1152,28 +1186,28 @@ footer {
           <p class="community-desc">Cada nuevo socio es bienvenido con una semana de inducción gratuita, evaluación física completa y asignación de un entrenador personal. No te dejaremos perdido en tu primera semana.</p>
           <div class="community-features">
             <div class="community-feat">
-              <div class="community-feat-icon">📱</div>
+              <div class="community-feat-icon" style="color:var(--mint);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
               <div class="community-feat-text">
                 <div class="community-feat-title">App GymPower Digital</div>
                 <div class="community-feat-desc">Accede a tu rutina, plan nutricional, historial de compras y control de membresía desde el sistema web en cualquier dispositivo.</div>
               </div>
             </div>
             <div class="community-feat">
-              <div class="community-feat-icon"></div>
+              <div class="community-feat-icon" style="color:var(--mint);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
               <div class="community-feat-text">
                 <div class="community-feat-title">Retos Mensuales</div>
                 <div class="community-feat-desc">Competencias internas de fuerza, resistencia y transformación con premios en productos, meses gratis y reconocimientos especiales.</div>
               </div>
             </div>
             <div class="community-feat">
-              <div class="community-feat-icon">🎓</div>
+              <div class="community-feat-icon" style="color:var(--mint);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
               <div class="community-feat-text">
                 <div class="community-feat-title">Talleres y Workshops</div>
                 <div class="community-feat-desc">Talleres mensuales de nutrición deportiva, técnica de levantamiento, recuperación y bienestar mental dictados por expertos locales.</div>
               </div>
             </div>
             <div class="community-feat">
-              <div class="community-feat-icon"></div>
+              <div class="community-feat-icon" style="color:var(--mint);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
               <div class="community-feat-text">
                 <div class="community-feat-title">Programa de Referidos</div>
                 <div class="community-feat-desc">Trae un amigo y ambos reciben un mes con descuento especial. La comunidad crece y tú también te beneficias por aportar.</div>
@@ -1183,42 +1217,42 @@ footer {
         </div>
         <div class="community-visual-block">
           <div class="community-box">
-            <div class="community-box-icon"></div>
+            <div class="community-box-icon" style="color:var(--clight);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <div class="community-box-num">500+</div>
             <div class="community-box-lbl">Miembros Activos</div>
           </div>
           <div class="community-box">
-            <div class="community-box-icon"></div>
+            <div class="community-box-icon" style="color:var(--clight);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
             <div class="community-box-num">30+</div>
             <div class="community-box-lbl">Clases por Semana</div>
           </div>
           <div class="community-box">
-            <div class="community-box-icon"></div>
+            <div class="community-box-icon" style="color:var(--clight);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
             <div class="community-box-num">4.9</div>
             <div class="community-box-lbl">Calificación Promedio</div>
           </div>
           <div class="community-box">
-            <div class="community-box-icon"></div>
+            <div class="community-box-icon" style="color:var(--clight);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
             <div class="community-box-num">5+</div>
             <div class="community-box-lbl">Años en La Paz</div>
           </div>
           <div class="community-box">
-            <div class="community-box-icon"></div>
+            <div class="community-box-icon" style="color:var(--clight);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
             <div class="community-box-num">12</div>
             <div class="community-box-lbl">Entrenadores Cert.</div>
           </div>
           <div class="community-box">
-            <div class="community-box-icon"></div>
+            <div class="community-box-icon" style="color:var(--clight);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
             <div class="community-box-num">3</div>
             <div class="community-box-lbl">Nutricionistas</div>
           </div>
           <div class="community-box">
-            <div class="community-box-icon"></div>
+            <div class="community-box-icon" style="color:var(--clight);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
             <div class="community-box-num">1.2k</div>
             <div class="community-box-lbl">m² de Instalaciones</div>
           </div>
           <div class="community-box">
-            <div class="community-box-icon"></div>
+            <div class="community-box-icon" style="color:var(--clight);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;"><path d="M6 5v14M18 5v14M2 8h4M18 8h4M2 16h4M18 16h4M6 8h12M6 16h12"/></svg></div>
             <div class="community-box-num">200+</div>
             <div class="community-box-lbl">Equipos</div>
           </div>
@@ -1245,9 +1279,9 @@ footer {
       <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,4vw,52px);letter-spacing:4px;color:var(--tx);margin-bottom:8px;line-height:1;">GYMPOWER</div>
       <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(16px,2vw,24px);letter-spacing:3px;background:var(--gmain);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:32px;">SISTEMA DE GESTIÓN DE GIMNASIO</div>
       <div style="width:80px;height:2px;background:var(--gmain);margin:0 auto 28px;border-radius:2px;"></div>
-      <p class="proy-p" style="max-width:600px;margin:0 auto 24px;">Análisis y Diseño de Sistemas aplicando el paradigma del Análisis Estructurado y Orientado a Objetos para el sistema de gestión integral del Centro Deportivo GymPower, La Paz, Bolivia.</p>
+      <p class="proy-p" style="max-width:600px;margin:0 auto 24px;">Análisis y Diseño de Sistemas aplicando el paradigma delAnálisis Estructurado yOrientado a Objetos para el sistema de gestión integral del Centro Deportivo GymPower, La Paz, Bolivia.</p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
-        <div style="background:var(--bg);border:1px solid var(--brd);border-radius:var(--radius);padding:10px 18px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13px;color:var(--tx);">Marcelo · Jesús · Villalobos · Cerrillo</div>
+        <div style="background:var(--bg);border:1px solid var(--brd);border-radius:var(--radius);padding:10px 18px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13px;color:var(--tx);">Marcelo ·Jesús ·Villalobos ·Cerrillo</div>
       </div>
       <div style="margin-top:24px;font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:2px;color:var(--mt-2);">GESTIÓN 2026 — DEPARTAMENTO DE LA PAZ, BOLIVIA</div>
     </div>
@@ -1271,7 +1305,7 @@ footer {
             <li>Modelo de Comportamiento: DFD Nivel 1 y 2, DER</li>
           </ol>
         </li>
-        <li style="margin-top:12px;"><strong>III. Análisis y Diseño Orientado a Objetos</strong>
+        <li style="margin-top:12px;"><strong>III. Análisis y DiseñoOrientado a Objetos</strong>
           <ol style="margin-top:6px;">
             <li>Diagrama de Clases UML</li><li>Casos de Uso del Sistema</li>
             <li>Casos de Uso de Negocio</li><li>Casos de Uso Expandidos</li>
@@ -1285,8 +1319,8 @@ footer {
     <div class="proy-h2" id="sec-intro">INTRODUCCIÓN</div>
     <div class="phase-badge marco">Marco Teórico</div>
     <p class="proy-p">El presente proyecto tiene como finalidad el <strong>análisis y diseño del sistema de gestión integral GymPower</strong>, un centro deportivo ubicado en la ciudad de La Paz, Departamento de La Paz, Bolivia. El sistema abarca la administración completa del gimnasio: gestión de usuarios por roles, planes de suscripción, tienda online, control de stock, rutinas de entrenamiento, planes nutricionales, tareas de mantenimiento y reportes estadísticos.</p>
-    <p class="proy-p">En el contexto actual, los centros deportivos requieren sistemas informáticos robustos que permitan gestionar múltiples áreas de manera integrada. <strong>GymPower</strong> surge como respuesta a esta necesidad, aplicando las metodologías del Análisis Estructurado y Orientado a Objetos para garantizar un diseño sólido, escalable y mantenible.</p>
-    <p class="proy-p">El sistema está desarrollado bajo la plataforma <strong>PHP 8 + MySQL + XAMPP</strong>, con una arquitectura MVC simplificada, autenticación por roles y una interfaz moderna. Los 6 roles implementados son: Administrador, Cliente, Entrenador, Nutricionista, Agente de Caja y Personal de Limpieza.</p>
+    <p class="proy-p">En el contexto actual, los centros deportivos requieren sistemas informáticos robustos que permitan gestionar múltiples áreas de manera integrada. <strong>GymPower</strong> surge como respuesta a esta necesidad, aplicando las metodologías delAnálisis Estructurado yOrientado a Objetos para garantizar un diseño sólido, escalable y mantenible.</p>
+    <p class="proy-p">El sistema está desarrollado bajo la plataforma <strong>PHP 8 + MySQL + XAMPP</strong>, con una arquitectura MVC simplificada, autenticación por roles y una interfaz moderna. Los 6 roles implementados son:Administrador,Cliente,Entrenador,Nutricionista, Agente de Caja y Personal deLimpieza.</p>
     <div class="grid-3c">
       <div class="info-card" style="text-align:center;padding:20px 16px;">
         <div style="font-size:30px;margin-bottom:8px;"></div>
@@ -1296,7 +1330,7 @@ footer {
       <div class="info-card" style="text-align:center;padding:20px 16px;">
         <div style="font-size:30px;margin-bottom:8px;"></div>
         <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--tx);margin-bottom:6px;">Ubicación</div>
-        <div style="font-size:12px;color:var(--mt);">La Paz, Departamento de La Paz, calle Villalobos y Hernando Siles, Bolivia</div>
+        <div style="font-size:12px;color:var(--mt);">La Paz, Departamento de La Paz, calleVillalobos y Hernando Siles, Bolivia</div>
       </div>
       <div class="info-card" style="text-align:center;padding:20px 16px;">
         <div style="font-size:30px;margin-bottom:8px;"></div>
@@ -1385,7 +1419,7 @@ footer {
     <div class="proy-h2" id="sec-formulacion">FORMULACIÓN DEL PROBLEMA</div>
     <div class="info-card" style="border-left:4px solid var(--clight);background:rgba(41,182,246,.04);">
       <div class="proy-h3" style="margin-top:0;">Pregunta Principal</div>
-      <p class="proy-p" style="font-size:15px;"><em>"¿Cómo puede el Centro Deportivo GymPower en La Paz, Bolivia, optimizar la gestión integral de sus operaciones —membresías, ventas, inventario, entrenamiento y nutrición— mediante el desarrollo e implementación de un sistema informático centralizado basado en el paradigma Estructurado y Orientado a Objetos?"</em></p>
+      <p class="proy-p" style="font-size:15px;"><em>"¿Cómo puede el Centro Deportivo GymPower en La Paz, Bolivia, optimizar la gestión integral de sus operaciones —membresías, ventas, inventario, entrenamiento y nutrición— mediante el desarrollo e implementación de un sistema informático centralizado basado en el paradigma Estructurado yOrientado a Objetos?"</em></p>
     </div>
     <div class="proy-h3">Preguntas Específicas</div>
     <ul class="obj-list">
@@ -1399,7 +1433,7 @@ footer {
     <div class="proy-h2" id="sec-proposito">PROPÓSITO DEL ESTUDIO</div>
     <div class="proy-h3">Objetivo General</div>
     <div class="info-card" style="border-left:4px solid var(--mint);">
-      <p class="proy-p" style="margin:0;">Desarrollar e implementar el sistema de gestión integral <strong>GymPower</strong> para el Centro Deportivo de La Paz, Bolivia, aplicando el paradigma del Análisis Estructurado (DFD, DER) y Orientado a Objetos (UML) con PHP 8 y MySQL sobre plataforma XAMPP.</p>
+      <p class="proy-p" style="margin:0;">Desarrollar e implementar el sistema de gestión integral <strong>GymPower</strong> para el Centro Deportivo de La Paz, Bolivia, aplicando el paradigma delAnálisis Estructurado (DFD, DER) yOrientado a Objetos (UML) con PHP 8 y MySQL sobre plataforma XAMPP.</p>
     </div>
     <div class="proy-h3">Objetivos Específicos</div>
     <ul class="obj-list">
@@ -1415,10 +1449,10 @@ footer {
     <div class="proy-h2" id="sec-metodologia">METODOLOGÍA</div>
     <p class="proy-p">El proyecto aplica la <strong>metodología incremental e iterativa</strong>. Se emplea el método de investigación aplicada con las siguientes herramientas:</p>
     <div class="grid-2c">
-      <div class="info-card"><div class="info-card-title"> Herramientas de Diseño</div><p class="proy-p" style="margin:0;">draw.io para DFD y DER, StarUML para diagramas UML, Mermaid.js para diagramas de flujo en el sistema.</p></div>
-      <div class="info-card"><div class="info-card-title"> Stack Tecnológico</div><p class="proy-p" style="margin:0;">PHP 8, MySQL 8, XAMPP, HTML5, CSS3 (variables nativas), JavaScript ES6+.</p></div>
-      <div class="info-card"><div class="info-card-title"> Análisis Estructurado</div><p class="proy-p" style="margin:0;">DFD niveles 0/1/2, DER, Diccionario de Datos, Especificaciones de Proceso.</p></div>
-      <div class="info-card"><div class="info-card-title"> Orientado a Objetos</div><p class="proy-p" style="margin:0;">UML: Casos de Uso, Clases, Secuencia, Actividades, Componentes.</p></div>
+      <div class="info-card"><div class="info-card-title">Herramientas de Diseño</div><p class="proy-p" style="margin:0;">draw.io para DFD y DER, StarUML para diagramas UML, Mermaid.js para diagramas de flujo en el sistema.</p></div>
+      <div class="info-card"><div class="info-card-title">Stack Tecnológico</div><p class="proy-p" style="margin:0;">PHP 8, MySQL 8, XAMPP, HTML5, CSS3 (variables nativas), JavaScript ES6+.</p></div>
+      <div class="info-card"><div class="info-card-title">Análisis Estructurado</div><p class="proy-p" style="margin:0;">DFD niveles 0/1/2, DER, Diccionario de Datos, Especificaciones de Proceso.</p></div>
+      <div class="info-card"><div class="info-card-title">Orientado a Objetos</div><p class="proy-p" style="margin:0;">UML: Casos de Uso, Clases, Secuencia, Actividades, Componentes.</p></div>
     </div>
 
     <!-- PLANIFICACIÓN GANTT -->
@@ -1533,14 +1567,14 @@ footer {
           <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;color:var(--tx);">Gestión de Usuarios</div>
         </div>
         <div style="font-size:11px;color:var(--mt);">Actor: <strong style="color:var(--tx);">Administrador</strong></div>
-        <div style="font-size:11px;color:var(--mint);">D1 Usuarios, D2 Roles</div>
+        <div style="font-size:11px;color:var(--mint);">D1 Usuarios, D2Roles</div>
       </div>
       <div class="info-card" style="padding:16px;">
         <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
           <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--clight);min-width:40px;">2.0</div>
           <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;color:var(--tx);">Gestión de Ventas</div>
         </div>
-        <div style="font-size:11px;color:var(--mt);">Actor: <strong style="color:var(--tx);">Cajero, Cliente</strong></div>
+        <div style="font-size:11px;color:var(--mt);">Actor: <strong style="color:var(--tx);">Cajero,Cliente</strong></div>
         <div style="font-size:11px;color:var(--mint);">D4 Ventas, D5 Pagos</div>
       </div>
       <div class="info-card" style="padding:16px;">
@@ -1548,7 +1582,7 @@ footer {
           <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--clight);min-width:40px;">3.0</div>
           <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;color:var(--tx);">Gestión de Entrenamiento</div>
         </div>
-        <div style="font-size:11px;color:var(--mt);">Actor: <strong style="color:var(--tx);">Entrenador, Cliente</strong></div>
+        <div style="font-size:11px;color:var(--mt);">Actor: <strong style="color:var(--tx);">Entrenador,Cliente</strong></div>
         <div style="font-size:11px;color:var(--mint);">D6 Rutinas, D7 Ejercicios</div>
       </div>
       <div class="info-card" style="padding:16px;">
@@ -1556,7 +1590,7 @@ footer {
           <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--clight);min-width:40px;">4.0</div>
           <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;color:var(--tx);">Gestión de Nutrición</div>
         </div>
-        <div style="font-size:11px;color:var(--mt);">Actor: <strong style="color:var(--tx);">Nutricionista, Cliente</strong></div>
+        <div style="font-size:11px;color:var(--mt);">Actor: <strong style="color:var(--tx);">Nutricionista,Cliente</strong></div>
         <div style="font-size:11px;color:var(--mint);">D8 Planes Nutricionales</div>
       </div>
       <div class="info-card" style="padding:16px;">
@@ -1665,12 +1699,12 @@ footer {
     <!-- CASOS DE USO DEL SISTEMA -->
     <div class="proy-h2" id="sec-cusis">CASOS DE USO DEL SISTEMA</div>
     <div class="actor-grid">
-      <div class="actor-card"><div class="actor-icon"></div><div class="actor-name">Administrador</div><div class="actor-role">Gestionar usuarios, planes, productos, stock, estadísticas, reportes, diagramas, permisos, suscripciones.</div></div>
-      <div class="actor-card"><div class="actor-icon"></div><div class="actor-name">Cliente</div><div class="actor-role">Login, tienda, carrito, compra, mi rutina, mi nutrición, mis compras, perfil.</div></div>
-      <div class="actor-card"><div class="actor-icon"></div><div class="actor-name">Entrenador</div><div class="actor-role">Ver alumnos, crear rutina, asignar rutina, ver perfil.</div></div>
-      <div class="actor-card"><div class="actor-icon"></div><div class="actor-name">Nutricionista</div><div class="actor-role">Ver alumnos, crear plan nutricional, asignar plan, ver perfil.</div></div>
-      <div class="actor-card"><div class="actor-icon"></div><div class="actor-name">Agente Caja</div><div class="actor-role">Nueva venta POS, registrar cliente, vender plan, historial, perfil.</div></div>
-      <div class="actor-card"><div class="actor-icon"></div><div class="actor-name">Limpieza</div><div class="actor-role">Ver tareas, completar tarea, ver stock, registrar acceso, perfil.</div></div>
+      <div class="actor-card"><div class="actor-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--clight)" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg></div><div class="actor-name">Administrador</div><div class="actor-role">Gestionar usuarios, planes, productos, stock, estadísticas, reportes, diagramas, permisos, suscripciones.</div></div>
+      <div class="actor-card"><div class="actor-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--clight)" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg></div><div class="actor-name">Cliente</div><div class="actor-role">Login, tienda, carrito, compra, mi rutina, mi nutrición, mis compras, perfil.</div></div>
+      <div class="actor-card"><div class="actor-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--clight)" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg></div><div class="actor-name">Entrenador</div><div class="actor-role">Ver alumnos, crear rutina, asignar rutina, ver perfil.</div></div>
+      <div class="actor-card"><div class="actor-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--clight)" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg></div><div class="actor-name">Nutricionista</div><div class="actor-role">Ver alumnos, crear plan nutricional, asignar plan, ver perfil.</div></div>
+      <div class="actor-card"><div class="actor-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--clight)" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg></div><div class="actor-name">Agente Caja</div><div class="actor-role">Nueva venta POS, registrar cliente, vender plan, historial, perfil.</div></div>
+      <div class="actor-card"><div class="actor-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--clight)" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg></div><div class="actor-name">Limpieza</div><div class="actor-role">Ver tareas, completar tarea, ver stock, registrar acceso, perfil.</div></div>
     </div>
 
     <!-- CASOS DE USO DE NEGOCIO -->
@@ -1688,8 +1722,8 @@ footer {
         <tr><td>UCN-07</td><td>Facturación</td><td>Sistema</td><td>Generación automática de facturas numeradas</td></tr>
         <tr><td>UCN-08</td><td>Tienda Online</td><td>Cliente</td><td>Compra de productos desde el portal web</td></tr>
         <tr><td>UCN-09</td><td>Reportes Estadísticos</td><td>Administrador</td><td>Generación de informes en PDF por período</td></tr>
-        <tr><td>UCN-10</td><td>Gestión de Tareas</td><td>Administrador / Limpieza</td><td>Asignación y seguimiento de tareas de mantenimiento</td></tr>
-        <tr><td>UCN-11</td><td>Autenticación por Roles</td><td>Todos</td><td>Login seguro con redirección al panel del rol</td></tr>
+        <tr><td>UCN-10</td><td>Gestión de Tareas</td><td>Administrador /Limpieza</td><td>Asignación y seguimiento de tareas de mantenimiento</td></tr>
+        <tr><td>UCN-11</td><td>Autenticación porRoles</td><td>Todos</td><td>Login seguro con redirección al panel del rol</td></tr>
         <tr><td>UCN-12</td><td>Carrito de Compras</td><td>Cliente</td><td>Gestión de carrito persistente con checkout</td></tr>
         <tr><td>UCN-13</td><td>Gestión de Diagramas</td><td>Administrador</td><td>Visualización y administración de diagramas UML/DFD</td></tr>
       </tbody>
@@ -1713,7 +1747,7 @@ footer {
       <div class="cue-header"><div class="card-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>CUE-06 — Compra en Tienda Online</div>
       <div class="cue-row"><div class="cue-label">Actor Principal</div><div class="cue-val">Cliente</div></div>
       <div class="cue-row"><div class="cue-label">Precondición</div><div class="cue-val">Cliente autenticado con plan activo</div></div>
-      <div class="cue-row"><div class="cue-label">Flujo Principal</div><div class="cue-val">1. Cliente accede a la tienda.<br>2. Navega y filtra por categoría.<br>3. Ve detalle del producto.<br>4. Agrega al carrito.<br>5. Accede al carrito y revisa el resumen.<br>6. Selecciona método de pago.<br>7. Confirma la compra.<br>8. Sistema valida stock de cada ítem.<br>9. Sistema procesa el pago y genera factura.<br>10. Sistema actualiza el stock y vacía el carrito.</div></div>
+      <div class="cue-row"><div class="cue-label">Flujo Principal</div><div class="cue-val">1.Cliente accede a la tienda.<br>2. Navega y filtra por categoría.<br>3. Ve detalle del producto.<br>4. Agrega al carrito.<br>5. Accede al carrito y revisa el resumen.<br>6. Selecciona método de pago.<br>7. Confirma la compra.<br>8. Sistema valida stock de cada ítem.<br>9. Sistema procesa el pago y genera factura.<br>10. Sistema actualiza el stock y vacía el carrito.</div></div>
       <div class="cue-row"><div class="cue-label">Alternativo</div><div class="cue-val">A1: Producto sin stock → Botón deshabilitado.<br>A2: Carrito vacío → Redirige a la tienda.</div></div>
       <div class="cue-row"><div class="cue-label">Excepción</div><div class="cue-val">E1: Error en el pago → Mostrar mensaje y mantener carrito.<br>E2: Stock cambió entre agregar y confirmar → Notificar.</div></div>
       <div class="cue-row"><div class="cue-label">Postcondición</div><div class="cue-val">Compra realizada, carrito vaciado, stock reducido, factura disponible.</div></div>
@@ -1723,11 +1757,11 @@ footer {
     <div class="proy-h2" id="sec-swimlanes">DIAGRAMA DE PROCESOS</div>
     <p class="proy-p">Los 5 procesos principales modelados con swimlanes:</p>
     <div class="grid-2c">
-      <div class="info-card"><div class="info-card-title"> Proceso 1: Autenticación</div><p class="proy-p" style="margin:0;font-size:13px;">Cliente → Ingresa credenciales → Sistema valida → Redirige al dashboard del rol.</p></div>
-      <div class="info-card"><div class="info-card-title"> Proceso 2: Venta POS</div><p class="proy-p" style="margin:0;font-size:13px;">Cajero → Busca cliente → Selecciona ítems → Método de pago → Sistema genera factura.</p></div>
-      <div class="info-card"><div class="info-card-title"> Proceso 3: Asignación Rutina</div><p class="proy-p" style="margin:0;font-size:13px;">Entrenador → Selecciona alumno → Crea rutina → Agrega ejercicios → Asigna al cliente.</p></div>
-      <div class="info-card"><div class="info-card-title"> Proceso 4: Tienda Online</div><p class="proy-p" style="margin:0;font-size:13px;">Cliente → Navega → Carrito → Checkout → Pago → Factura → Stock actualizado.</p></div>
-      <div class="info-card" style="grid-column:1/-1;"><div class="info-card-title"> Proceso 5: Tareas Limpieza</div><p class="proy-p" style="margin:0;font-size:13px;">Admin → Crea tarea → Asigna → Limpieza ejecuta → Marca completada → Sistema registra.</p></div>
+      <div class="info-card"><div class="info-card-title">Proceso 1: Autenticación</div><p class="proy-p" style="margin:0;font-size:13px;">Cliente → Ingresa credenciales → Sistema valida → Redirige al dashboard del rol.</p></div>
+      <div class="info-card"><div class="info-card-title">Proceso 2: Venta POS</div><p class="proy-p" style="margin:0;font-size:13px;">Cajero → Busca cliente → Selecciona ítems → Método de pago → Sistema genera factura.</p></div>
+      <div class="info-card"><div class="info-card-title">Proceso 3: Asignación Rutina</div><p class="proy-p" style="margin:0;font-size:13px;">Entrenador → Selecciona alumno → Crea rutina → Agrega ejercicios → Asigna al cliente.</p></div>
+      <div class="info-card"><div class="info-card-title">Proceso 4: Tienda Online</div><p class="proy-p" style="margin:0;font-size:13px;">Cliente → Navega → Carrito → Checkout → Pago → Factura → Stock actualizado.</p></div>
+      <div class="info-card" style="grid-column:1/-1;"><div class="info-card-title">Proceso 5: TareasLimpieza</div><p class="proy-p" style="margin:0;font-size:13px;">Admin → Crea tarea → Asigna →Limpieza ejecuta → Marca completada → Sistema registra.</p></div>
     </div>
 
     <!-- DIAGRAMA DE SECUENCIA -->
@@ -1793,7 +1827,7 @@ footer {
         <div class="video-thumb">
           <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen loading="lazy"></iframe>
         </div>
-        <div class="video-meta"><div class="video-title">Demo Tienda Online y Carrito</div><div class="video-desc">Proceso completo de compra en la tienda online desde el rol Cliente.</div></div>
+        <div class="video-meta"><div class="video-title">Demo Tienda Online y Carrito</div><div class="video-desc">Proceso completo de compra en la tienda online desde el rolCliente.</div></div>
       </div>
       <div class="video-card">
         <div class="video-thumb">
@@ -1863,7 +1897,7 @@ footer {
       <div class="footer-copy">
         <strong>Universidad Boliviana — Ingeniería de Sistemas</strong><br>
         La Paz, Bolivia · Gestión 2026<br>
-        Marcelo · Jesús · Villalobos · Cerrillo
+       Marcelo ·Jesús ·Villalobos ·Cerrillo
       </div>
     </div>
     <div class="footer-right">
@@ -1882,21 +1916,32 @@ footer {
 // ============================================================
 // NAVIGATION
 // ============================================================
-function goPage(page) {
+function goPage(page, sectionId) {
+  const alreadyActive = document.getElementById('page-' + page)?.classList.contains('active');
+
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
   const el = document.getElementById('page-' + page);
   if (el) el.classList.add('active');
   const btn = document.getElementById('nav-' + page);
   if (btn) btn.classList.add('active');
-  // close mobile nav
   document.getElementById('mobileNav').classList.remove('open');
-  window.scrollTo({top:0, behavior:'smooth'});
+
+  if (sectionId) {
+    // Si la página ya estaba activa, scroll directo; si no, esperar el render
+    const delay = alreadyActive ? 0 : 80;
+    setTimeout(() => scrollToSection(sectionId), delay);
+  } else {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
 }
 
-function scrollTo(id) {
+function scrollToSection(id) {
   const el = document.getElementById(id);
-  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  if (!el) return;
+  const navH = document.querySelector('.navbar')?.offsetHeight || 64;
+  const top = el.getBoundingClientRect().top + window.pageYOffset - navH - 16;
+  window.scrollTo({top: top, behavior: 'smooth'});
 }
 
 function toggleMobile() {
